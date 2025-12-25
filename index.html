@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Pergudangan Semen</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.3/dist/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 font-sans">
+
+<header class="bg-blue-600 text-white p-4 text-center text-xl font-bold">
+    Dashboard Pergudangan Semen
+</header>
+
+<nav class="bg-white shadow p-2 flex justify-center space-x-4">
+    <button onclick="showSheet('dashboard')" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">Dashboard</button>
+    <button onclick="showSheet('input')" class="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600">Form Input</button>
+    <button onclick="showSheet('output')" class="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600">Form Output</button>
+</nav>
+
+<div id="dashboard" class="p-4 sheet">
+    <h2 class="text-2xl font-bold mb-4">Dashboard Stok Semen</h2>
+    <div class="mb-4">
+        <label class="mr-2 font-semibold">Filter Tanggal:</label>
+        <input type="date" id="filterDate" class="border p-1 rounded" onchange="renderDashboard()">
+    </div>
+    <div class="overflow-x-auto">
+        <table class="min-w-full bg-white rounded shadow">
+            <thead class="bg-gray-200">
+                <tr>
+                    <th class="p-2 border">Brand</th>
+                    <th class="p-2 border">Variant</th>
+                    <th class="p-2 border">Stok Awal</th>
+                    <th class="p-2 border">Stok Masuk</th>
+                    <th class="p-2 border">Reales (Penjualan)</th>
+                    <th class="p-2 border">Stok Akhir</th>
+                    <th class="p-2 border">Masa Simpan (FIFO)</th>
+                </tr>
+            </thead>
+            <tbody id="dashboardTable"></tbody>
+        </table>
+    </div>
+</div>
+
+<div id="input" class="p-4 sheet hidden">
+    <h2 class="text-2xl font-bold mb-4">Form Input Stok Masuk</h2>
+    <form id="inputForm" class="space-y-2">
+        <div>
+            <label>Brand:</label>
+            <select id="inputBrand" class="border p-1 rounded w-full"></select>
+        </div>
+        <div>
+            <label>Variant:</label>
+            <input type="text" id="inputVariant" class="border p-1 rounded w-full" placeholder="Contoh: 50kg">
+        </div>
+        <div>
+            <label>Jumlah Stok Masuk:</label>
+            <input type="number" id="inputQty" class="border p-1 rounded w-full" min="1">
+        </div>
+        <button type="submit" class="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600">Simpan Stok Masuk</button>
+    </form>
+</div>
+
+<div id="output" class="p-4 sheet hidden">
+    <h2 class="text-2xl font-bold mb-4">Form Reales (Penjualan)</h2>
+    <form id="outputForm" class="space-y-2">
+        <div>
+            <label>Brand:</label>
+            <select id="outputBrand" class="border p-1 rounded w-full"></select>
+        </div>
+        <div>
+            <label>Variant:</label>
+            <input type="text" id="outputVariant" class="border p-1 rounded w-full" placeholder="Contoh: 50kg">
+        </div>
+        <div>
+            <label>Jumlah Reales (Penjualan):</label>
+            <input type="number" id="outputQty" class="border p-1 rounded w-full" min="1">
+        </div>
+        <button type="submit" class="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600">Simpan Reales</button>
+    </form>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

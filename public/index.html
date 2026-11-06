@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laporan Pecah</title>
+<style>
+body{font-family:Arial;background:#f2f2f2;margin:0;padding:10px}
+h1{text-align:center;font-size:20px}
+.card{background:#fff;border-radius:10px;padding:12px;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid #ddd;padding:6px;text-align:left}
+th{background:#1a73e8;color:#fff}
+.total{font-weight:bold;font-size:16px}
+button{background:#1a73e8;color:#fff;border:0;padding:10px 15px;border-radius:8px;width:100%}
+</style></head>
+<body>
+<h1>📦 LAPORAN PECAH</h1>
+<div class="card"><div id="totals" class="total">Memuat...</div><br><button onclick="load()">🔄 Refresh</button> <button onclick="location.href='/qr'">📱 Scan QR Bot</button></div>
+<div class="card"><table><thead><tr><th>Tanggal</th><th>Produk</th><th>Jumlah</th><th>Pengirim</th></tr></thead><tbody id="isi"></tbody></table></div>
+<script>
+async function load(){
+  let r = await fetch('/api/data'); let d = await r.json();
+  let tot={}; d.forEach(x=>{ tot[x.produk]=(tot[x.produk]||0)+parseInt(x.jumlah) });
+  document.getElementById('totals').innerHTML = Object.keys(tot).map(k=>k+': '+tot[k]+' PC').join('<br>') || 'Belum ada data';
+  document.getElementById('isi').innerHTML = d.slice().reverse().map(x=>`<tr><td>${x.tanggal}</td><td>${x.produk}</td><td>${x.jumlah} ${x.satuan}</td><td>${x.pengirim}</td></tr>`).join('');
+}
+load(); setInterval(load,10000);
+</script>
+</body></html>
